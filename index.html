@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Числовой забег · Number Rush</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#goal{position:absolute;left:14px;top:12px;background:#0b111ccc;border-radius:12px;padding:10px 16px;border-left:6px solid #ffc531;max-width:44vw}
+#goal .lbl{font-size:14px;color:#ffc531;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+#goal .big{font-size:40px;font-weight:900;line-height:1.05}
+#goal .eq{font-size:26px;font-weight:900;color:#ffe9a8}
+#now{position:absolute;left:14px;top:120px;background:#0b111ccc;border-radius:12px;padding:8px 16px;border-left:6px solid #5ad1ff}
+#now .big{font-size:34px;font-weight:900;color:#9fe6ff}
+#score{position:absolute;left:14px;bottom:14px;background:#0b111ccc;border-radius:10px;padding:8px 14px;font-weight:800}
+#route{position:absolute;right:12px;top:70px;background:#0b111ccc;border-radius:12px;padding:10px 12px;min-width:210px}
+#route h4{margin:0 0 6px;color:#ffc531;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.rr{display:flex;gap:6px;align-items:center;margin:5px 0}
+.rr .n{width:18px;color:#8b98ad;font-weight:800}
+.g{flex:1;text-align:center;font:900 20px system-ui,sans-serif;padding:5px 8px;border-radius:8px;background:#ffffff14;border:2px solid transparent;white-space:nowrap}
+.g.sel{border-color:#ffc531;background:#ffc53133}
+.g.done{opacity:.35}.g.took{opacity:1;background:#5ad1ff33;border-color:#5ad1ff}
+.g.sol{box-shadow:0 0 0 3px #7dff8a inset}
+.rr .v{min-width:46px;text-align:right;font-weight:900;color:#9fe6ff}
+#ready{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+#ready .msg{background:#0b111ce6;border-radius:12px;padding:10px 16px;font-weight:800;font-size:20px;width:100%;text-align:center}
+</style>
+</head>
+<body>
+<div id="hud" hidden>
+  <div id="goal"></div>
+  <div id="now"></div>
+  <div id="route"></div>
+  <div id="score"></div>
+  <div id="ready"></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
