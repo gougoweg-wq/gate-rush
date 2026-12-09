@@ -23,7 +23,7 @@ let n = 0, fails = 0;
 for (const t of topics) for (const d of diffs) {
   const t0 = Date.now(); let maxV = 0;
   for (let i = 0; i < 400; i++) {
-    const lv = makeLevel(t, d); n++;
+    const lv = makeLevel(t, d, Math.random, { ramp: i % 2 }); n++;
     let x = lv.start;
     lv.solution.forEach((ci, ri) => { x = evalLabel(x, gateLabel(lv.rows[ri][ci], 'ru')); if (!Number.isInteger(x) || x < 0) { fails++; console.log('non-int', t, d, JSON.stringify(lv)); } });
     if (x !== lv.target) { fails++; console.log('target mismatch', t, d, x, lv.target); }

@@ -108,8 +108,10 @@ export function eqText(e) {
 
 const sameGate = (a, b) => gateLabel(a) === gateLabel(b);
 
-export function makeLevel(topic, diff, r = Math.random) {
-  const rows = topic === 'pct' ? 3 : by(diff, [3, 4, 5]) - (['mul', 'div', 'eq', 'frac'].includes(topic) && diff !== 'easy' ? 1 : 0);
+export const baseRows = (topic, diff) => topic === 'pct' ? 3 : by(diff, [3, 4, 5]) - (['mul', 'div', 'eq', 'frac'].includes(topic) && diff !== 'easy' ? 1 : 0);
+// opts.ramp: 0 — разминка (на ряд меньше), 1 — полный уровень
+export function makeLevel(topic, diff, r = Math.random, opts = {}) {
+  const rows = opts.ramp === 0 ? Math.max(2, baseRows(topic, diff) - 1) : baseRows(topic, diff);
   const cap = topic === 'eq' ? by(diff, [30, 60, 100]) : by(diff, [100, 400, 1500]);
   const mk = gateMaker(topic, diff);
   const okOn = (vals, g) => vals.every(v => { const y = applyGate(v, g); return Number.isInteger(y) && y >= 0 && y <= cap; });
